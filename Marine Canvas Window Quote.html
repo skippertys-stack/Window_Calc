@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!-- saved from url=(0049)file:///C:/Users/TyJohnson/Downloads/preview.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<title>Marine Canvas Window Quote</title>
+
+<style>
+
+body{
+font-family:Arial;
+max-width:1100px;
+margin:auto;
+padding:20px;
+background:#f4f6f8;
+}
+
+h1{
+margin-bottom:5px;
+}
+
+.section{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:6px;
+box-shadow:0 2px 6px rgba(0,0,0,.1);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:8px;
+text-align:center;
+}
+
+button{
+background:#0077cc;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:4px;
+cursor:pointer;
+}
+
+button:hover{
+background:#005fa3;
+}
+
+.total{
+font-size:24px;
+font-weight:bold;
+}
+
+input,select{
+padding:6px;
+width:100%;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Marine Canvas Window Replacement Quote</h1>
+
+<div class="section">
+
+<h3>Customer Info</h3>
+
+Customer Name
+<input id="customer">
+
+Boat Make / Model
+<input id="boat">
+
+Date
+<input id="date">
+
+</div>
+
+
+<div class="section">
+
+<h3>Window Measurements</h3>
+
+Vinyl Type
+
+<select id="vinylType">
+<option value="2.2">30 mil</option>
+<option value="3.2">40 mil</option>
+<option value="6.2">50 mil</option>
+</select>
+
+<table id="windowTable">
+
+<thead>
+<tr>
+<th>#</th>
+<th>Length (in)</th>
+<th>Width (in)</th>
+<th>Lineal Inches</th>
+<th>Cost</th>
+</tr>
+</thead>
+
+<tbody><tr>
+
+<td>1</td>
+
+<td><input class="length"></td>
+
+<td><input class="width"></td>
+
+<td class="lineal">0</td>
+
+<td class="cost">0</td>
+
+</tr></tbody>
+
+</table>
+
+<button onclick="addRow()">Add Window</button>
+
+</div>
+
+
+<div class="section">
+
+<h3>Extras</h3>
+
+Smile Zippers ($50 each)
+
+<input type="number" id="smileQty" value="0">
+
+</div>
+
+
+<div class="section">
+
+<button onclick="calculate()">Calculate Quote</button>
+
+<h2 class="total">Total: $<span id="total">0</span></h2>
+
+<button onclick="window.print()">Print Quote</button>
+
+</div>
+
+
+<script>
+
+function addRow(){
+
+let table=document.querySelector("#windowTable tbody")
+
+let rowCount=table.rows.length+1
+
+let row=table.insertRow()
+
+row.innerHTML=`
+
+<td>${rowCount}</td>
+
+<td><input class="length"></td>
+
+<td><input class="width"></td>
+
+<td class="lineal">0</td>
+
+<td class="cost">0</td>
+
+`
+
+}
+
+function calculate(){
+
+let scale=parseFloat(document.getElementById("vinylType").value)
+
+let lengths=document.querySelectorAll(".length")
+let widths=document.querySelectorAll(".width")
+
+let lineals=document.querySelectorAll(".lineal")
+let costs=document.querySelectorAll(".cost")
+
+let total=0
+
+for(let i=0;i<lengths.length;i++){
+
+let L=parseFloat(lengths[i].value)||0
+let W=parseFloat(widths[i].value)||0
+
+let lineal=L+W
+let cost=lineal*scale
+
+lineals[i].innerText=lineal.toFixed(1)
+costs[i].innerText="$"+cost.toFixed(2)
+
+total+=cost
+
+}
+
+let smile=parseInt(document.getElementById("smileQty").value)||0
+
+total+=smile*50
+
+document.getElementById("total").innerText=total.toFixed(2)
+
+}
+
+addRow()
+
+</script>
+
+
+</body></html>
